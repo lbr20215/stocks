@@ -10,20 +10,6 @@ Everything is evaluated on a held-out test period the models never saw.
 
 ---
 
-## Key findings
-
-| Question | Result |
-|---|---|
-| Can ARIMA predict the price? | **Not beyond a random walk.** BIC selected ARIMA(0,1,0) with drift. Test RMSE is $3.697 versus $3.701 for the naive "tomorrow = today" forecast. The direction hit-rate is 54.6%. |
-| Can GARCH describe the uncertainty? | **Yes.** GJR-GARCH(1,1) with Student-t errors fits best. Its 95% bands covered **95.0%** of test days, against **92.5%** for constant-width bands. |
-| Is there a leverage effect? | **Yes.** The GJR term is significant (γ = 0.18, p < 0.001): falling prices raise volatility much more than rising prices. |
-| Can ML predict 5-day realized volatility? | **Partly.** Ridge, Lasso and Random Forest reach RMSE ≈ 12.0 and R² ≈ 0.23. HAR scores 12.77 and the persistence baseline 15.24. |
-| Do complex models help? | **Not on this data.** Linear models match or beat Random Forest and Gradient Boosting. |
-| Which inputs matter most? | `gk_5` (Garman–Klass range volatility), `neg_ret_5` (recent losses) and `rv_66` (3-month volatility). |
-
-The main lesson: **prices are close to unpredictable, but risk is not.** Most of the value is in forecasting how large the moves will be.
-
----
 
 ## What's inside the notebook
 
@@ -79,8 +65,6 @@ jupyter notebook stock_arima_garch_rv_explained.ipynb
 2. In the notebook, set `DATA_PATH` (first cell of Part 1) to a relative path such as `"HistoricalQuotes.csv"` or `"data/HistoricalQuotes.csv"`.
 3. Run all cells from top to bottom. The full run takes about one minute.
 
-> **Tip:** if `import statsmodels` fails with a `TypeError`, your `statsmodels` and `pandas` versions are out of sync. Run `pip install --upgrade statsmodels arch`, or use a fresh virtual environment as above.
-
 ### Tested with
 
 Python 3.12, `statsmodels` 0.15, `arch` 9.0, `scikit-learn` 1.9. Older versions may need small changes (for example, `LassoCV` arguments differ between scikit-learn releases).
@@ -110,14 +94,6 @@ At the top of the notebook:
 
 ---
 
-## Limitations
-
-* **Daily data only.** Realized volatility is an estimate, not the high-frequency measure built from intraday prices.
-* **One fixed train/test split and one stock.** The test window contains a few extreme events (Dec 2018, Feb 2020) that can dominate the scores. A walk-forward evaluation would be more demanding.
-* **Spikes are under-predicted.** All models smooth the largest volatility peaks, so a safety margin is advisable for risk use.
-* **The top three ML models are tied.** Differences of about 0.02 in RMSE are not meaningful.
-* The 30-day fan chart is a projection from the last date in the file (2020-02-28), not a live forecast.
-* **This is a learning and research project, not investment advice.**
 
 ## Ideas for next steps
 
@@ -134,7 +110,3 @@ At the top of the notebook:
 * `arch` documentation: https://arch.readthedocs.io/
 * `statsmodels` ARIMA documentation: https://www.statsmodels.org/stable/generated/statsmodels.tsa.arima.model.ARIMA.html
 * scikit-learn user guide: https://scikit-learn.org/stable/user_guide.html
-
-## License and author
-
-Add your chosen license (for example MIT) and your name here.
